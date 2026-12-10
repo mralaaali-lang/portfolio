@@ -92,7 +92,7 @@ body::before{
     radial-gradient(closest-side,rgba(6,182,212,.14),transparent) 20% 45%/560px 560px no-repeat;
 }
 
-.grad{
+.grad,.hl{
   background:var(--grad);
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
@@ -109,10 +109,10 @@ body::before{
 }
 .btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .btn .ico-wa{fill:currentColor;stroke:none}
-.btn--dark{background:var(--ink);color:#fff;box-shadow:0 10px 24px -12px rgba(10,15,28,.6)}
-.btn--dark:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(10,15,28,.6);background:#101728}
-.btn--ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-1)}
-.btn--ghost:hover{transform:translateY(-2px);border-color:#CFD8E6;box-shadow:var(--shadow-2)}
+.btn--dark,.btn--ink{background:var(--ink);color:#fff;box-shadow:0 10px 24px -12px rgba(10,15,28,.6)}
+.btn--dark:hover,.btn--ink:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(10,15,28,.6);background:#101728}
+.btn--ghost,.btn--line{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-1)}
+.btn--ghost:hover,.btn--line:hover{transform:translateY(-2px);border-color:#CFD8E6;box-shadow:var(--shadow-2)}
 .btn--sm{padding:12px 20px;font-size:.94rem}
 
 /* ===================== النافبار ===================== */
@@ -291,7 +291,7 @@ body::before{
 .svc__card--accent .svc__ico{background:var(--grad);color:#fff;box-shadow:0 12px 24px -12px rgba(37,99,235,.7)}
 
 /* ===================== الأعمال ===================== */
-.work{display:grid;grid-template-columns:repeat(2,1fr);gap:34px}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(549px,100%),1fr));gap:34px}
 .card{
   display:flex;flex-direction:column;
   transition:transform .45s var(--ease);
@@ -487,7 +487,7 @@ body::before{
   font-size:clamp(2.5rem,6.6vw,5.2rem);font-weight:900;line-height:1.14;
   margin-bottom:20px;text-wrap:balance;
 }
-.contact__h .grad{
+.contact__h .grad,.contact__h .hl{
   background-image:linear-gradient(268deg,#60A5FA,#38BDF8 55%,#22D3EE);
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
@@ -574,7 +574,7 @@ body::before{
   .nav__in{height:68px}
   .hero{padding-top:120px}
   .steps{grid-template-columns:1fr}
-  .work{grid-template-columns:1fr;gap:40px}
+  .work{gap:40px}
   .card--note{grid-column:auto;padding:30px 26px}
 }
 
@@ -598,4 +598,286 @@ body::before{
   .fab svg{width:26px;height:26px}
   .card__meta{font-size:.74rem}
   .langs{gap:28px}
+}
+
+/* =========================================================
+   v3 additions — اللودر، المؤشر، زرار اللغة (الباقي زي v1)
+   ========================================================= */
+:root{
+  --ink-3:#8A94A6;
+  --font-mono:"IBM Plex Sans Arabic","Tajawal",system-ui,sans-serif;
+}
+.nav__end{display:flex;align-items:center;gap:10px}
+.lang{
+  display:flex;align-items:center;gap:2px;
+  padding:3px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:#fff;
+}
+.lang__b{
+  min-width:44px;padding:6px 9px;border:0;border-radius:10px;background:transparent;
+  font-family:var(--font-body);font-size:.82rem;font-weight:700;color:var(--muted);
+  cursor:pointer;line-height:1.4;transition:background .18s,color .18s;
+}
+.lang__b:hover{color:var(--ink)}
+.lang__b.is-on{background:var(--ink);color:#fff}
+.mono{font-family:var(--font-mono);font-weight:600;letter-spacing:.14em}
+.brand__name{display:block;font-family:var(--font-display);font-weight:800;font-size:1.03rem;line-height:1.25}
+.svc__n{display:none}
+.sec--alt{background:#fff;border-block:1px solid var(--line)}
+.hl--light{background-image:linear-gradient(268deg,#60A5FA,#38BDF8 55%,#22D3EE)}
+body.is-locked{overflow:hidden}
+
+body.is-locked{overflow:hidden}
+html.is-intro .brand__name{opacity:0;transition:opacity calc(.4s * var(--t,1)) ease}
+.intro{
+  position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;
+  transition:opacity calc(.5s * var(--t,1)) ease;
+}
+.intro__bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(140% 120% at 50% 0%,#FFFFFF 0%,#F5F7FB 46%,#E6EDF9 100%);
+  transition:opacity calc(.9s * var(--t,1)) ease;
+}
+.intro.is-going .intro__bg{opacity:0}
+.intro__glow{
+  position:absolute;border-radius:50%;filter:blur(72px);opacity:0;
+  transition:opacity calc(1s * var(--t,1)) ease,transform calc(2.2s * var(--t,1)) var(--ease);
+}
+.intro__glow--a{width:min(46vw,520px);height:min(46vw,520px);inset-inline-end:-8%;top:-16%;background:rgba(29,78,216,.22);transform:translate3d(0,30px,0)}
+.intro__glow--b{width:min(54vw,620px);height:min(54vw,620px);inset-inline-start:-12%;bottom:-20%;background:rgba(14,165,233,.18);transform:translate3d(0,-30px,0)}
+.intro.s1 .intro__glow{opacity:1}
+.intro.s1 .intro__glow--a,.intro.s1 .intro__glow--b{transform:none}
+.intro__in{position:relative;display:grid;justify-items:center;gap:20px;text-align:center;padding-inline:22px}
+.intro__tag{font-size:10.5px;letter-spacing:.3em;color:var(--ink-3);opacity:0;transition:opacity calc(.7s * var(--t,1)) ease}
+.intro.s1 .intro__tag{opacity:1}
+.intro__name{
+  display:block;font-family:var(--font-display);font-weight:800;
+  font-size:clamp(2.2rem,9vw,4rem);line-height:1.15;letter-spacing:-.02em;
+  opacity:0;transform:translateY(30px) scale(.93);
+  transition:opacity calc(.95s * var(--t,1)) var(--ease),transform calc(1s * var(--t,1)) var(--ease);
+  will-change:transform,opacity;transform-origin:center center;
+}
+.intro.s1 .intro__name{opacity:1;transform:none}
+.intro__rule{display:block;width:170px;height:2px;background:rgba(29,78,216,.14);overflow:hidden}
+.intro__rule i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));transform:scaleX(0);transform-origin:left center;transition:transform calc(1.15s * var(--t,1)) cubic-bezier(.76,0,.24,1)}
+[dir="rtl"] .intro__rule i{transform-origin:right center}
+.intro.s2 .intro__rule i{transform:scaleX(1)}
+.intro__sub{font-size:10px;letter-spacing:.24em;color:var(--ink-3);opacity:0;transform:translateY(10px);transition:opacity calc(.75s * var(--t,1)) ease,transform calc(.75s * var(--t,1)) var(--ease)}
+.intro.s3 .intro__sub{opacity:1;transform:none}
+.intro__prog{position:absolute;inset-inline:0;bottom:0;height:2px;background:rgba(29,78,216,.10)}
+.intro__prog i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));transform:scaleX(0);transform-origin:left center}
+[dir="rtl"] .intro__prog i{transform-origin:right center}
+.intro.s4 .intro__prog i{transform:scaleX(1);transition:transform calc(2.35s * var(--t,1)) cubic-bezier(.4,0,.2,1)}
+.intro.is-going .intro__glow{opacity:0}
+.intro.is-going .intro__tag,.intro.is-going .intro__rule,.intro.is-going .intro__sub,.intro.is-going .intro__prog{opacity:0;transition:opacity calc(.4s * var(--t,1)) ease}
+.intro.is-done{opacity:0;pointer-events:none}
+body.is-locked{overflow:hidden}
+
+/* ---------- cursor: small dot + trailing ring (desktop, fine pointer) ---------- */
+.cur{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.cur.on{opacity:1}
+.cur i{position:absolute;left:0;top:0;display:block;border-radius:50%;will-change:transform}
+.cur__dot{width:14px;height:14px;margin:-7px 0 0 -7px;background:rgba(255,255,255,.72);border:1px solid rgba(29,78,216,.85)}
+.cur__ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(29,78,216,.30)}
+@media (pointer:coarse){.cur{display:none}}
+
+@media (max-width:860px){
+  .brand__name{font-size:.95rem}
+  .lang__b{min-width:40px;font-size:.78rem;padding:6px 7px}
+}
+
+/* above the fixed nav (z 100) */
+.intro{z-index:120}
+.cur{z-index:140}
+
+/* work grid: 3 across when the page can hold 3 v1-sized cards (1800px and up),
+   2 across on normal desktops, 1 below 1128px. Card width never drops below
+   v1's own desktop card (549px at the 1180px wrap). */
+@media (min-width:1800px){
+  .wrap{max-width:1763px}
+}
+
+/* hero: one soft blue glow, no grid */
+.hero{position:relative;overflow:clip}
+.hero::before{
+  content:"";position:absolute;pointer-events:none;z-index:0;
+  inset-block-start:-16%;inset-inline-end:-14%;
+  width:min(92vw,780px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(29,78,216,.13) 0%,rgba(14,165,233,.07) 44%,rgba(6,182,212,0) 72%);
+  filter:blur(34px);
+}
+html.no-glow .hero::before{display:none}
+
+/* ===================== v4: hero air, type and motion ===================== */
+:root{--font-display:"Alexandria","Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif}
+
+.hero--v4{padding:190px 0 104px;overflow:clip}
+.hero__kicker{
+  display:inline-flex;align-items:center;gap:9px;margin:0 0 38px;
+  font-family:var(--font-body);font-size:.76rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--brand);
+}
+.hero__kicker-dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(29,78,216,.10)}
+.hero--v4 .hero__h{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(2.95rem,7.4vw,6.9rem);line-height:1.06;letter-spacing:0;margin:0;
+}
+.hero--v4 .hero__h > span{display:block}
+html[lang="en"] .hero--v4 .hero__h{font-weight:600;line-height:.94;letter-spacing:-.045em}
+.hero--v4 .hero__p{
+  font-size:clamp(.98rem,1.05vw,1.05rem);line-height:1.9;color:var(--muted);
+  max-width:46ch;margin:38px 0 0;
+}
+.hero--v4 .hero__cta{display:flex;align-items:center;gap:22px;margin-top:46px}
+.hero--v4 .btn{padding:18px 30px;font-size:.98rem}
+.hero__wa{font-size:.92rem;color:var(--muted);padding-bottom:3px;border-bottom:1px solid var(--line);transition:color .25s,border-color .25s}
+.hero__wa:hover{color:var(--brand);border-color:var(--brand)}
+.hero__scroll{display:inline-flex;align-items:center;gap:12px;margin-top:92px;font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2)}
+.hero__scroll-line{width:46px;height:1px;background:var(--line);display:inline-block}
+.hero__scroll svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero-stats{padding:0 0 74px}
+.hero-stats .stats{margin-top:0;padding-top:32px;gap:60px;border-top:1px solid var(--line)}
+
+/* animated logo mark */
+.brand__mark{
+  position:relative;overflow:visible;
+  background:linear-gradient(140deg,#0A0F1C 0%,#14264A 52%,#1D4ED8 100%);
+  background-size:230% 230%;
+  animation:markShift 9s ease-in-out infinite;
+}
+.brand__mark::after{
+  content:"";position:absolute;top:-2px;inset-inline-end:-2px;width:9px;height:9px;
+  border-radius:50%;background:var(--brand-2);border:2px solid #fff;
+  animation:markPulse 3.4s ease-in-out infinite;
+}
+@keyframes markShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes markPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.65}}
+
+@media (max-width:720px){
+  .hero--v4{padding:132px 0 72px}
+  .hero--v4 .hero__h{font-size:clamp(2.5rem,10.4vw,3.6rem);line-height:1.1}
+  html[lang="en"] .hero--v4 .hero__h{line-height:.98;letter-spacing:-.035em}
+  .hero__kicker{font-size:.68rem;letter-spacing:.14em;margin-bottom:26px}
+  .hero--v4 .hero__p{margin-top:26px;font-size:.96rem;line-height:1.85}
+  .hero--v4 .hero__cta{flex-direction:column;align-items:flex-start;gap:16px;margin-top:32px}
+  .hero--v4 .btn{width:100%}
+  .hero__scroll{margin-top:52px}
+  .hero-stats{padding-bottom:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  .brand__mark{animation:none}
+  .brand__mark::after{animation:none}
+}
+
+/* v4: paragraph and one button share a row, like a magazine footer */
+.hero--v4 .hero__foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:56px;margin-top:38px}
+.hero--v4 .hero__p{margin:0;max-width:52ch}
+.hero--v4 .hero__cta{margin-top:0;flex-wrap:nowrap}
+.hero--v4{padding-top:160px}
+.hero--v4 .hero__scroll{margin-top:66px}
+@media (max-width:900px){
+  .hero--v4 .hero__foot{grid-template-columns:1fr;gap:28px}
+  .hero--v4 .hero__cta{flex-wrap:wrap}
+}
+@media (max-width:720px){
+  .hero--v4{padding-top:126px}
+  .hero--v4 .hero__h{font-size:clamp(2.6rem,11vw,3.6rem)}
+  .hero--v4 .hero__scroll{margin-top:44px}
+}
+
+/* v4: type closer to the reference's scale (bigger headline, comfortable body) */
+@media (min-width:721px){
+  .hero--v4 .hero__h{font-size:clamp(2.9rem,7.85vw,7.2rem)}
+  .hero--v4 .hero__p{font-size:1.06rem;line-height:1.72;max-width:50ch}
+  .hero--v4 .hero__cta .btn{font-size:1.02rem;padding:17px 30px}
+}
+
+/* v4: keep the Arabic headline at three lines; stack the CTA under the paragraph in Arabic */
+@media (min-width:721px){
+  html[lang="en"] .hero--v4 .hero__h{font-size:clamp(2.9rem,7.85vw,7.2rem)}
+  html[lang="ar"] .hero--v4 .hero__h{font-size:clamp(2.85rem,7.4vw,6.9rem)}
+}
+html[lang="ar"] .hero--v4 .hero__foot{grid-template-columns:1fr;gap:28px}
+html[lang="ar"] .hero--v4 .hero__cta{justify-content:flex-start}
+
+/* v4 mobile: headline and body a notch larger, closer to the reference */
+@media (max-width:720px){
+  .hero--v4 .hero__h{font-size:clamp(2.65rem,11.8vw,3.7rem)}
+  .hero--v4 .hero__p{font-size:.99rem;line-height:1.8}
+}
+
+/* v4: one call to action only (the floating WhatsApp button stays), and a quieter mobile header */
+.hero--v4 .hero__wa{display:none}
+@media (max-width:900px){
+  .brand__txt em{display:none}
+  .brand__txt{font-size:1rem}
+  /* header controls stay in one block next to the logo, not spread across the width */
+  .nav__in{justify-content:flex-start;gap:12px}
+  .brand{margin-inline-end:0}
+  .nav__end{margin-inline-start:0;gap:8px}
+}
+
+/* ============ v5: header in normal flow, calmer nav, designed wordmark ============ */
+/* header scrolls away with the page (no fixed / sticky) */
+.nav{position:static;inset-inline:auto}
+.nav--scrolled{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+/* the hero used to clear the fixed bar; keep the same visual start now the bar is in flow */
+.hero--v4{padding-top:84px}
+
+/* three calm links, wider spacing, lighter type */
+.nav__links{gap:34px}
+.nav__links a{
+  padding:6px 0;border-radius:0;background:none;box-shadow:none;
+  font-size:.9rem;font-weight:400;color:#6C7180;letter-spacing:0;
+}
+.nav__links a:hover{background:none;box-shadow:none;color:var(--ink)}
+
+/* language: one white rounded pill, active language dark inside, other one light */
+.lang{padding:3px;border-radius:999px;border:1px solid #E1E4EE;background:#fff;gap:2px}
+.lang__b{
+  min-width:44px;padding:7px 12px;border-radius:999px;
+  font-size:.78rem;font-weight:500;color:#555B6C;letter-spacing:0;line-height:1.35;
+}
+.lang__b:hover{color:var(--ink)}
+.lang__b.is-on{background:var(--ink);color:#fff}
+
+/* wordmark: monogram + two-word lockup, static after one entrance */
+.brand{gap:12px}
+.brand__txt{line-height:1}
+.brand__mark{
+  animation:none;
+  background:linear-gradient(140deg,#0A0F1C 0%,#14264A 52%,#1D4ED8 100%);
+  box-shadow:0 10px 20px -12px rgba(10,15,28,.85),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.brand__mark::after{animation:none;top:-3px;inset-inline-end:-3px;width:9px;height:9px}
+.brand__name{
+  display:inline-flex;align-items:baseline;gap:.2em;
+  font-family:var(--font-display);font-weight:800;font-size:1.18rem;line-height:1;
+  letter-spacing:0;
+}
+.brand__name .wm-2{
+  background:linear-gradient(95deg,#1D4ED8 0%,#0E9BD8 62%,#06B6D4 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  /* the gradient box must cover the Arabic ascenders and descenders, or the glyph edges get cut */
+  line-height:1.55;padding-block:.2em;margin-block:-.2em;
+}
+html[lang="en"] .brand__name{font-weight:700;font-size:1.1rem;letter-spacing:.005em}
+@media (max-width:900px){
+  .brand__name{font-size:1.08rem}
+  html[lang="en"] .brand__name{font-size:1.02rem}
+}
+@media (max-width:720px){
+  .hero--v4{padding-top:56px}
+  .nav__links{gap:0}
+}
+
+/* one-time entrance, then it stays still */
+.brand.wm-in .brand__mark{animation:wmMark .85s cubic-bezier(.2,.85,.25,1) both}
+.brand.wm-in .brand__name > span{animation:wmWord .78s cubic-bezier(.2,.85,.25,1) both}
+.brand.wm-in .brand__name > span:nth-child(2){animation-delay:.11s}
+.brand.wm-in .brand__txt em{animation:wmWord .78s ease both .18s}
+@keyframes wmMark{from{opacity:0;transform:scale(.5) rotate(-10deg)}to{opacity:1;transform:none}}
+@keyframes wmWord{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .brand.wm-in .brand__mark,.brand.wm-in .brand__name > span,.brand.wm-in .brand__txt em{animation:none}
 }
