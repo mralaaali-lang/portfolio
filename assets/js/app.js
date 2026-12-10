@@ -26,11 +26,14 @@
     }
     document.title = TITLES[isAr ? 'ar' : 'en'];
 
-    document.querySelectorAll('.lang__b').forEach(function (b) {
-      var on = b.getAttribute('data-lang') === (isAr ? 'ar' : 'en');
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+    var tgl = document.getElementById('langToggle');
+    if (tgl) {
+      var lbl = tgl.querySelector('.lang__t');
+      if (lbl) lbl.textContent = isAr ? 'EN' : 'AR';
+      tgl.setAttribute('aria-label', isAr ? 'Switch to English' : 'التبديل إلى العربية');
+      tgl.setAttribute('title', isAr ? 'English' : 'العربية');
+      tgl.setAttribute('aria-pressed', isAr ? 'true' : 'false');
+    }
 
     try { localStorage.setItem(KEY, isAr ? 'ar' : 'en'); } catch (e) {}
   }
@@ -39,11 +42,12 @@
   try { stored = localStorage.getItem(KEY) || 'en'; } catch (e) {}
   apply(stored);
 
-  document.querySelectorAll('.lang__b').forEach(function (b) {
-    b.addEventListener('click', function () {
-      apply(b.getAttribute('data-lang'));
+  var langToggle = document.getElementById('langToggle');
+  if (langToggle) {
+    langToggle.addEventListener('click', function () {
+      apply(root.lang === 'ar' ? 'en' : 'ar');
     });
-  });
+  }
 
   /* header border on scroll */
   var nav = document.getElementById('nav');
